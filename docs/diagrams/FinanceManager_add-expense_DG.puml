@@ -1,0 +1,23 @@
+@startuml
+title add-expense flow — maintaining ExpenseList
+
+actor User
+participant "<<class>>\nFinTrack" as FinTrack
+participant ":FinanceManager" as FM
+participant ":ExpenseList" as ExpList
+participant "<<class>>\nUi" as Ui
+
+User -> FinTrack : enter "add-expense ..."
+FinTrack -> FM : addExpense(expense)
+FM -> ExpList : add(expense)
+ExpList -> ExpList : validateForUserInput(expense)\nsort newest → oldest
+ExpList --> FM
+
+FM -> FM : check category budget
+FM --> FinTrack : budgetExceeded = true/false
+
+FinTrack -> Ui : printExpenseAdded(expense)
+opt budgetExceeded
+  FinTrack -> Ui : printBudgetExceededWarning(...)
+end
+@enduml
