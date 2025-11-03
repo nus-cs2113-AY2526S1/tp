@@ -1,0 +1,24 @@
+@startuml
+title Internity - User Interaction Sequence
+actor User
+participant ":InternityManager" as Manager
+participant ":CommandParser" as Parser
+participant ":CommandFactory" as Factory
+participant ":Command" as Command
+participant "<<class>>\nInternshipList" as Model
+participant ":Storage" as Storage
+participant "<<class>>\nUi" as Ui
+
+
+User -> Manager : type command\n(e.g., "delete 1")
+Manager -> Parser : parse user input
+Parser -> Factory : create command
+Factory --> Parser : return Command
+Parser --> Manager : return Command
+
+Manager -> Command : execute
+Command -> Model : modify / query\ninternships
+Command -> Ui : Ui display\nmethod
+Manager -> Storage : save changes
+Manager --> User :
+@end

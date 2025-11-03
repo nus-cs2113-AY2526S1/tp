@@ -1,0 +1,27 @@
+@startuml
+title Dashboard Command - Sequence Diagram
+
+participant ":InternityManager" as Logic
+participant ":DashboardCommand" as DC
+participant "<<class>>\nDashboardUi" as DUi
+participant "<<class>>\nInternshipList" as IL
+
+
+
+Logic -> DC : execute
+activate DC
+
+DC -> DUi : print dashboard
+activate DUi
+
+DUi -> IL : get internship info
+activate IL
+IL --> DUi : return info
+deactivate IL
+
+DUi --> DC
+deactivate DUi
+
+DC --> Logic
+deactivate DC
+@enduml

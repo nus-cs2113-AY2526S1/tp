@@ -1,0 +1,31 @@
+@startuml
+title Add Command - Sequence Diagram
+
+participant ":InternityManager" as Logic
+participant ":AddCommand" as AC
+participant ":Internship" as IN
+participant "<<class>>\nInternshipList" as IL
+participant "<<class>>\nUi" as Ui
+
+Logic -> AC: execute()
+activate AC
+
+AC -> IN**: new Internship(...)
+activate IN
+return
+deactivate IN
+
+AC -> IL: add(...)
+activate IL
+note right of IL: Internally adds the internship\nto list:ArrayList<Internship>
+IL --> AC
+deactivate IL
+
+AC -> Ui: printAddInternship()
+activate Ui
+Ui --> AC
+deactivate Ui
+
+AC --> Logic
+deactivate AC
+@enduml

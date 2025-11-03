@@ -13,5 +13,13 @@ src/main/resources/docs/
 *.iml
 bin/
 
-/text-ui-test/ACTUAL.TXT
+text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
+
+# Storage data folder
+data/
+
+# Logs folder
+log/
+*.log
+*.log.lck
