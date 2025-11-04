@@ -1,0 +1,39 @@
+@startuml MainLoopSequence
+!include style.puml
+
+actor User
+participant Astra as ":Astra"
+participant UI as ":Ui"
+participant Parser as ":Parser"
+participant C as ":Command"
+participant NB as ":Notebook"
+participant AL as ":ActivityList"
+
+User -> Astra: start()
+Astra -> UI: showLogo(), showBotIntro()
+Astra -> AL: listAndDeleteOverdueTasks(today)
+loop REPL
+  Astra -> UI: showPrompt(); showDash()
+  User -> Astra: input line
+  Astra -> UI: showDash()
+  Astra -> Parser: parse(input)
+  create C
+  Parser -> C
+  return
+  Parser --> Astra: new ConcreteCommand
+  Astra -> C: execute(AL, UI, NB)
+  alt shouldExit == false
+    C -[Hidden]> C
+    destroy C
+    Astra -> NB: writeToFile(AL.toList())
+    Astra -> NB: saveToFile(AL)
+    else shouldExit == true
+      Astra -> UI: showEnd()
+      break
+    end
+  Astra -> UI: showDone()
+  Astra -> ":Scanner": close()
+  end
+end
+
+@enduml

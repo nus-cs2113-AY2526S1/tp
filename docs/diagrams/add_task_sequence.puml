@@ -1,0 +1,54 @@
+@startuml
+!include style.puml
+actor User
+participant Astra as ":Astra"
+participant Parser as ":Parser"
+participant C as ":AddTaskCommand"
+participant AL as ":ActivityList"
+participant NB as ":Notebook"
+participant UI as ":Ui"
+
+User -> Astra: input "task <desc> /by <date> <time> /priority <n>"
+activate Astra
+
+Astra -> Parser: parse(input)
+activate Parser
+create C
+Parser -> C : new AddTaskCommand(input)
+activate C
+C --> Parser
+deactivate C
+
+
+Parser --> Astra: AddTaskCommand
+deactivate Parser
+
+Astra -> C: execute(AL, UI, NB)
+activate C
+
+C -> AL: toList()
+activate AL
+AL --> C: ArrayList<>
+deactivate AL
+C -> AL: addTaskWithPriority(Task(desc,date,time,1), priority)
+activate AL
+AL --> C
+deactivate AL
+
+C -> UI: showMessage(task.toString())
+activate UI
+UI --> C
+deactivate UI
+
+C -> NB: saveToFile(activities)
+activate NB
+C <-- NB
+deactivate NB
+
+C --> Astra: return shouldExit=false
+deactivate C
+
+'spacer
+'C -[hidden]-> C
+destroy C
+@enduml

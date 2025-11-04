@@ -1,0 +1,51 @@
+@startuml
+!include style.puml
+actor User
+participant Astra as ":Astra"
+participant Parser as ":Parser"
+participant C as "::DeleteGpaCommand"
+participant NB as ":Notebook"
+participant GL as ":GpaList"
+participant UI as ":Ui"
+
+User -> Astra: "delete gpa 2"
+Activate Astra
+Astra -> Parser: parse("delete gpa 2")
+Activate Parser
+
+create C
+Parser -> C: new DeleteGpaCommand("delete gpa 2")
+activate C
+return
+return DeleteGpaCommand
+
+Astra -> C: execute(AL, UI, NB)
+activate C
+'group validate and parse
+'	C -> C: split tokens; check prefix "delete gpa"
+'	C -> C: idx = parseInt(parts[2]); assert idx > 0
+'end
+C -> NB: getGpaList()
+activate NB
+NB -> GL: remove(idx)
+activate GL
+return
+return
+'alt success
+	C -> NB: saveGpa()
+	activate NB
+	return
+	C -> UI: showMessage("Deleted GPA entry: ...")
+	activate UI
+	return
+
+'else invalid index/format
+'	C -> UI: showError("Index must be a positive integer." or error message)
+'	activate UI
+'	return
+'end
+return false
+deactivate C
+Astra --> User
+destroy C
+@enduml
