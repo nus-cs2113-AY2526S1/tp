@@ -1,9 +1,262 @@
-Hello from
- ____        _        
-|  _ \ _   _| | _____ 
-| | | | | | | |/ / _ \
-| |_| | |_| |   <  __/
-|____/ \__,_|_|\_\___|
-
-What is your name?
-Hello James Gosling
+	____________________________________________________________
+	Welcome to SGSafe
+	____________________________________________________________
+	____________________________________________________________
+	You have entered: James Gosling
+	The command 'james' that you have entered is not recognised.
+	____________________________________________________________
+	____________________________________________________________
+	You currently have no cases in total. Add some now!
+	____________________________________________________________
+	____________________________________________________________
+	New case added:
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Open]   Murder           000000 23/06/2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	Your add command format is incorrect.
+	The correct format for an add command is
+	add --category CATEGORY --title TITLE --info INFO --date DATE [--victim VICTIM] [--officer OFFICER]
+	The items in [ ] are optional.
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 1 case in total
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Open]   Murder           000000 23/06/2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is a duplicate flag.
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	New case added:
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Open]   Traffic accident 000001 05/06/2018 Car accident
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 2 cases open
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Open]   Murder           000000 23/06/2020 Murder at Yishun
+	[Open]   Traffic accident 000001 05/06/2018 Car accident
+	____________________________________________________________
+	____________________________________________________________
+	You currently have no cases closed. Add some now!
+	____________________________________________________________
+	____________________________________________________________
+	Your list status flag is incorrect.
+	The correct format is:
+	--status <open|closed>
+	You may exclude this flag if you want to list all cases.
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	Case closed:
+	[Closed] Murder           000000 23/06/2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	Case edited:
+	[Open]   Traffic accident 000001 05/06/2018 Robbery
+	____________________________________________________________
+	____________________________________________________________
+	Case found: [Open]   Traffic accident 000001 05/06/2018 Robbery
+	
+	Fields that can be edited: --title, --date, --info, --victim, --officer, --vehicle-type, --vehicle-plate, --road-name, --number-of-casualties
+	
+	Usage: edit 000001 --<flag> <value>
+	Example: edit 000001 --location home --date 2024-01-01
+	____________________________________________________________
+	____________________________________________________________
+	The case was not edited due to invalid flag(s): food
+	Please see which flags can be used by typing: edit 000001
+	____________________________________________________________
+	____________________________________________________________
+	Your close command format is incorrect.
+	The correct format for a close command is
+	close <case ID>
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 2 cases in total
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23/06/2020 Murder at Yishun
+	[Open]   Traffic accident 000001 05/06/2018 Robbery
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 1 case closed
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23/06/2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	The date input format is invalid.
+	Please enter the date in the format: dd/MM/yyyy.
+	You may change this in the settings.
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 2 cases in total
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23/06/2020 Murder at Yishun
+	[Open]   Traffic accident 000001 05/06/2018 Robbery
+	____________________________________________________________
+	____________________________________________________________
+	Your list command format is incorrect.
+	The correct format for a list command is:
+	list [--status <open|closed>] [--mode verbose]
+	Example: list --status closed --mode verbose
+	The items in [ ] are optional.
+	____________________________________________________________
+	____________________________________________________________
+	Your list command format is incorrect.
+	The correct format for a list command is:
+	list [--status <open|closed>] [--mode verbose]
+	Example: list --status closed --mode verbose
+	The items in [ ] are optional.
+	____________________________________________________________
+	____________________________________________________________
+	Your list status flag is incorrect.
+	The correct format is:
+	--status <open|closed>
+	You may exclude this flag if you want to list all cases.
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	Your list command format is incorrect.
+	The correct format for a list command is:
+	list [--status <open|closed>] [--mode verbose]
+	Example: list --status closed --mode verbose
+	The items in [ ] are optional.
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 1 case open
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Open]   Traffic accident 000001 05/06/2018 Robbery
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 1 case closed
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23/06/2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	Your list status flag is incorrect.
+	The correct format is:
+	--status <open|closed>
+	You may exclude this flag if you want to list all cases.
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	Date input format successfully updated to: dd/MM/yyyy
+	____________________________________________________________
+	____________________________________________________________
+	Date output format successfully updated to: dd-MM-yyyy
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	Invalid date format. Reverted to previous format: dd/MM/yyyy
+	____________________________________________________________
+	____________________________________________________________
+	Invalid date format. Reverted to previous format: dd-MM-yyyy
+	____________________________________________________________
+	____________________________________________________________
+	Timestamp output format successfully updated to: dd-MM-yyyy HH-mm-ss
+	____________________________________________________________
+	____________________________________________________________
+	There are unknown or invalid characters in your format string.
+	Please refer to the documentation for valid format patterns.
+	____________________________________________________________
+	____________________________________________________________
+	Your find command format is incorrect.
+	The correct format for a find command is
+	find --keyword KEYWORD [--status <open|closed>]
+	____________________________________________________________
+	____________________________________________________________
+	Your command format is incorrect.
+	There is an incorrect usage of flag. Use flags like --title TITLE
+	Please see which flag is required for this command.
+	____________________________________________________________
+	____________________________________________________________
+	A total of 1 case(s) found matching the keyword: "murder"
+	To view more details of a case, use the command: read CASE_ID
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23-06-2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	A total of 1 case(s) found matching the keyword: "murder"
+	To view more details of a case, use the command: read CASE_ID
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23-06-2020 Murder at Yishun
+	____________________________________________________________
+	____________________________________________________________
+	Your list status flag is incorrect.
+	The correct format is:
+	--status <open|closed>
+	You may exclude this flag if you want to list all cases.
+	____________________________________________________________
+	____________________________________________________________
+	You currently have 2 cases in total
+	---
+	Note: Only very basic case details are shown here.
+	For more in depth information about the case (e.g. Info, Victim, Officer)
+	run: list --mode verbose
+	---
+	STATUS   CATEGORY         ID     DATE       TITLE
+	[Closed] Murder           000000 23-06-2020 Murder at Yishun
+	[Open]   Traffic accident 000001 05-06-2018 Robbery
+	____________________________________________________________
+	____________________________________________________________
+	Thanks for using SGSafe :)
+	We hope to see you again!
+	____________________________________________________________

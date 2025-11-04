@@ -1,1 +1,44 @@
 James Gosling
+list
+add --category murder --title Murder at Yishun --info Yishun Ring Road --date 23/06/2020 --victim Lim Ying --officer Tony
+add --category murder --title Murder at Clementi --info Nowhere
+list
+add --category murder --title Murder at Jurong --title Murder at Jurong --info Yishun Ring Road --date 05/06/2002
+add --category murder --title --title Murder at Yishun --info Yishun Ring Road --date
+add --category accident --title Car accident --info Jurong East Road --date 05/06/2018
+list --status open
+list --status closed
+list --status all
+list --status
+close 000000
+edit 000001 --title Robbery
+edit 000001
+edit 000001 --food Robbery
+close
+list
+list --status closed
+add --category murder --title Shop Theft \-- jewellery --info Clementi --date 05-06-2022
+list
+list --mode summary --status open
+list --mode summary --status closed
+list --mode summary --status all
+list --mode summary --status
+list --mode summary
+list --status open
+list --status closed
+list --status all
+list --status
+setting --type dateinput --value dd/MM/yyyy
+setting --type dateoutput --value dd-MM-yyyy
+setting --type timestampoutput --value
+setting --type dateinput --value dd/mm-yyyy
+setting --type dateoutput --value ddmy
+setting --type timestampoutput --value dd-MM-yyyy HH-mm-ss
+setting --type timestampoutput --value helloworld
+find
+find --keyword
+find --keyword murder
+find --keyword murder --status closed
+find --keyword murder --status chicken
+list
+bye
