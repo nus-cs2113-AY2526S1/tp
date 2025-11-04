@@ -1,4 +1,4 @@
-# Duke
+# FinanceProPlus
 
 {Give product intro here}
 

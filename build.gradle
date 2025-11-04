@@ -16,7 +16,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
-
+    jvmArgs '-enableassertions'
     testLogging {
         events "passed", "skipped", "failed"
 
@@ -29,7 +29,7 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.duke.FinanceProPlus")
 }
 
 shadowJar {

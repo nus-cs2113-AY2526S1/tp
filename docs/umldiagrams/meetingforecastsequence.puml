@@ -1,0 +1,48 @@
+@startuml meeting-sequence_diagram_Forecast
+
+actor "Financial Advisor" as User
+participant UI as ":UI"
+participant Parser as ":Parser"
+participant Command as ":ForecastCommand"
+participant MeetingList as ":MeetingList"
+participant Meeting as ":Meeting"
+
+User -> UI: enters "meeting forecast"
+
+ref over UI, Parser
+    **Command Parsing Sequence**
+    (Details on how the input string is converted
+    into a Command object are omitted for brevity.
+    See the "Command Parsing" diagram for details.)
+end ref
+
+note right of UI: The UI now holds a ForecastCommand object.
+
+UI -> Command: execute()
+activate Command
+
+Command -> MeetingList: listForecast()
+activate MeetingList
+
+loop for each meeting in meetings
+MeetingList -> Meeting: getDate()
+activate Meeting
+Meeting --> MeetingList:
+deactivate Meeting
+end
+
+MeetingList --> Command
+deactivate MeetingList
+
+Command --> UI
+deactivate Command
+
+UI -> Command: printExecutionMessage()
+activate Command
+Command --> UI: "Meetings in the next 7 days: 1. Title: ..."
+deactivate Command
+
+UI --> User: Displays forecast results
+deactivate UI
+
+@enduml

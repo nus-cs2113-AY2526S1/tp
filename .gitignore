@@ -3,6 +3,10 @@
 /out/
 /*.iml
 
+#Storage files
+/data/
+/exports/
+
 # Gradle build files
 /.gradle/
 /build/
@@ -12,6 +16,9 @@ src/main/resources/docs/
 .DS_Store
 *.iml
 bin/
+
+financeproplus.log
+financeproplus.log.*
 
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
