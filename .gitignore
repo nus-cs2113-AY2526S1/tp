@@ -13,5 +13,10 @@ src/main/resources/docs/
 *.iml
 bin/
 
+budgets.txt
+banks.txt
+transactions.txt
+TrackStars.log
+
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
