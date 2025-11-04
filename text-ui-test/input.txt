@@ -1,1 +1,81 @@
-James Gosling
+todo Read chapter 1
+todo Complete assignment
+deadline Submit report /by 2025-10-26 23:59
+deadline Prepare presentation /by 2025-10-27 17:00
+event Team meeting /from 2025-10-26 09:00 /to 2025-10-26 17:00
+deadline Old deadline /by 2025-10-15 23:59
+deadline Past deadline /by 2025-10-25 11:00
+event Past event /from 2025-10-20 09:00 /to 2025-10-20 17:00
+list
+mark 1
+mark 2,3
+unmark 2
+mark 2...4
+list
+edit 1 -n Updated first task
+edit 3 -d 2025-11-30 23:59
+edit 5 -f 2025-10-19 09:00
+edit 5 -t 2025-10-28 17:00
+find presentation
+find task
+list -s
+delete 2...3
+list
+rem Project sync @ 2025-11-01 14:30
+rem Weekly check-in @ 2025-11-03 09:00 -r 7d
+rem ls
+rem rm 2
+rem ls
+rem rm
+rem Old reminder @ 2025-10-20 10:00
+rem Past reminder @ 2025-10-25 11:30
+rem Past recurring @ 2025-10-15 09:00 -r 1d
+rem meeting 2025-11-05
+rem meeting @
+rem meeting @ invalid-date
+rem @ 2025-11-05 10:00
+rem
+start
+pause
+resume
+stat
+reset
+stat
+start 2 @ 40
+reset
+start Focus sprint @ 15
+start 1
+pause
+reset
+start @ 20
+reset
+start @ -5
+todo
+deadline
+deadline Sample
+deadline Sample /by
+deadline Sample /by invalid-date
+mark
+delete invalid
+todo Test persistence
+deadline Test deadline /by 2025-12-01 10:00
+event Test event /from 2025-12-05 09:00 /to 2025-12-06 17:00
+rem Test one-time @ 2025-12-10 10:00
+rem Test recurring @ 2025-12-15 15:00 -r 3d
+habit
+habit -t 1d
+habit Exercise -t
+habit Exercise
+habit Invalid interval -t abc
+habit Morning routine -t 2h
+habit rm
+habit rm invalid
+habit streak
+habit streak invalid
+habit Exercise -t 1d
+habit Reading -t 12h
+habit ls
+habit streak 1
+habit rm 2
+habit ls
+bye

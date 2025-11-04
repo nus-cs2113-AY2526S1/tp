@@ -1,0 +1,136 @@
+@startuml ClassDiagram
+' Class diagram - focusing on interactions
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+hide circle
+
+' Interface
+interface ":Schedule" {
+  + interval(): Duration
+  + isRecurring(): boolean
+  + isDue(): boolean
+  + isFired(): void
+  + setFired(): void
+  + getFired(): boolean
+  + setOnReminder(): void
+  + getOnReminder(): boolean
+  + snooze(): void
+}
+
+' Schedule Implementations
+class ":OneTimeSchedule" {
+  + OneTimeSchedule()
+  + setOnReminder(): void
+  + getOnReminder(): boolean
+  + isDue(): boolean
+  + isFired(): void
+  + setFired(): void
+  + getFired(): boolean
+  + snooze(): void
+}
+
+class ":RecurringSchedule" {
+  + RecurringSchedule()
+  + RecurringSchedule()
+  + interval(): Duration
+  + setOnReminder(): void
+  + getOnReminder(): boolean
+  + isRecurring(): boolean
+  + isDue(): boolean
+  + setNextSchedule(): void
+  + isFired(): void
+}
+
+' Core Classes
+class ":Reminder" {
+  + Reminder()
+  + Reminder()
+  + getName(): String
+  + setOnReminder(): void
+  + getOnReminder(): Boolean
+  + isDue(): Boolean
+  + isFired(): void
+  + isRecurring(): boolean
+  + snooze(): void
+  + toSaveString(): String
+  + toString(): String
+}
+
+class ":ReminderList" {
+  + ReminderList()
+  + ReminderList()
+  + addReminderRec(): void
+  + addReminderOneTime(): void
+  + getCount(): int
+  + getReminder(): Reminder
+  + delete(): void
+  + turnOnReminders(): void
+  + turnOffReminders(): void
+  + handleSnooze(): void
+  + getReminders(): List<Reminder>
+  + getReminderIndex(): int
+}
+
+class ":Scheduler" {
+  + Scheduler()
+  + Scheduler()
+  + start(): void
+  + shutdown(): void
+  + tick(): List<IndexedReminder>
+}
+
+class ":IndexedReminder" {
+  + IndexedReminder()
+  + getReminder(): Reminder
+  + getIndex(): int
+}
+
+' External dependencies
+class ":DateTimeArg" <<external>> {
+  + getDate(): LocalDate
+  + getTime(): LocalTime
+  + getDateTime(): LocalDateTime
+  + setLocalDateTime(): void
+}
+
+class ":Clock" <<external>> {
+}
+
+' Relationships
+":Schedule" <|.. ":OneTimeSchedule"
+":Schedule" <|.. ":RecurringSchedule"
+
+":Reminder" *-- ":Schedule" : contains
+":Reminder" ..> ":DateTimeArg" : uses
+
+":ReminderList" o-- "0..*" ":Reminder" : manages
+":ReminderList" ..> ":Clock" : uses
+
+":Scheduler" --> ":ReminderList" : monitors
+":Scheduler" ..> ":IndexedReminder" : creates
+
+":IndexedReminder" --> ":Reminder" : wraps
+
+":OneTimeSchedule" ..> ":DateTimeArg" : uses
+":OneTimeSchedule" ..> ":Clock" : uses
+":RecurringSchedule" ..> ":DateTimeArg" : uses
+":RecurringSchedule" ..> ":Clock" : uses
+
+note right of ":Schedule"
+  Interface with default methods
+  for different schedule types
+end note
+
+note right of ":Scheduler"
+  Periodically checks reminders
+  and triggers notifications
+  using ScheduledExecutorService
+end note
+
+note bottom of ":Reminder"
+  Core reminder entity that delegates
+  scheduling logic to Schedule implementations.
+  Supports both one-time and recurring reminders.
+end note
+
+@enduml
