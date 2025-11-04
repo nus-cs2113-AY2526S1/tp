@@ -1,0 +1,62 @@
+@startuml
+
+' --- Styling (kept minimal & consistent) ---
+skinparam sequenceParticipantType rectangle
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+skinparam sequence {
+  ArrowColor #444
+  LifeLineBorderColor #444
+  LifeLineBackgroundColor #FAFAFA
+  ParticipantBorderColor #222
+  ParticipantBackgroundColor #F7F7F7
+  BoxBorderColor #AAA
+  BoxBackgroundColor #FFF
+  NoteBorderColor #AAA
+  NoteBackgroundColor #FFF
+}
+
+actor    User as U
+participant ":UI"           as UI
+participant ":Logic"        as L
+participant ":Manager"      as M
+participant ":Models"       as MDL
+participant ":FileHandler"  as FH
+
+' === Main happy path (logic unchanged) ===
+U  -> UI : enter command\ncw n/PushDay d/20/10/25 t/1900
+UI -> L  : parseAndCall(CMD)
+L  -> M  : addWorkout(name,date,time)
+M  -> MDL: new Workout(name,date,time)
+MDL --> M : Workout instance
+
+alt valid input (format)
+  M  -> FH : ensureFile()\nappend(Workout)
+  FH --> M  : OK
+  M  --> L  : Added(workoutId)
+  L  --> UI : showMessage("Workout created")
+  UI --> U  : "Workout 'PushDay' created"
+
+' === Optional validations (reflecting your side notes) ===
+else invalid input
+  M  --> L  : Error("Invalid date/time")
+  L  --> UI : showMessage(error)
+  UI --> U  : show error message
+else duplicate name
+  M  --> L  : Error("Workout already exists")
+  L  --> UI : showMessage(error)
+  UI --> U  : show error message
+end
+
+' === Quick legend (kept as-is, just neutral styling) ===
+legend left
+  User ............ actor
+  UI .............. input + display
+  Logic/FC ........ command parsing
+  Manager ......... orchestrates
+  Models .......... create Workout objects
+  FileHandler ..... persist/ensure file exists
+endlegend
+@enduml

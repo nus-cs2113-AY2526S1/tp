@@ -1,0 +1,49 @@
+@startuml
+title FitChasers Add Workout - Sequence Diagram
+' --- Styling (kept minimal & consistent) ---
+skinparam sequenceParticipantType rectangle
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+hide footbox
+
+skinparam sequence {
+  ParticipantBorderColor #222
+  LifeLineBorderColor #444
+  LifeLineBackgroundColor #FAFAFA
+  ActivationBarColor none
+  ActivationBarBorderColor none
+}
+
+actor    User
+participant ":UI" as UI
+participant ":FitChasers" as App
+participant ":WorkoutManager" as WM
+participant ":DefaultTagger" as Tagger
+participant ":Workout" as W
+participant ":FileHandler" as FH
+
+User -> UI : enterText()
+UI -> App : readCommand()
+App -> WM : addWorkout(command)
+
+note right of WM
+• Parse name/date/time (strict or flexible)
+• Check duplicates or prompt for missing fields
+• Confirm if future date/time entered
+end note
+
+WM -> W : new(name, startDateTime)
+
+WM -> Tagger : suggest(workout)
+Tagger -> W : getWorkoutName()
+Tagger -> Tagger : match modality keywords
+Tagger -> Tagger : match muscle-group keywords
+Tagger -> WM : tags
+WM -> W : setAutoTags(tags)
+
+WM -> FH : saveMonthList(currentMonth, workouts)
+WM -> UI : showMessage("Tags generated for workout: " + tags)
+WM -> UI : showMessage("Added workout: " + name)
+UI -> User : displayMessage()
+
+@enduml

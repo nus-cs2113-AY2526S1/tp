@@ -10,12 +10,14 @@ repositories {
 }
 
 dependencies {
-    testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.0'
-    testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.10.0'
 }
 
 test {
     useJUnitPlatform()
+    jvmArgs "-ea"
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,11 +31,12 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.fitchasers.FitChasers")
+    applicationDefaultJvmArgs = ["-ea"]
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("FitChasers")
     archiveClassifier.set("")
 }
 
@@ -43,4 +46,5 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
 }
