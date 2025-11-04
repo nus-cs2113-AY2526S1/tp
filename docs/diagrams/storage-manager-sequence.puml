@@ -1,0 +1,125 @@
+'@enduml
+
+@startuml
+!theme vibrant
+actor User
+participant ":Main" as Main
+participant ":Ui" as Ui
+participant ":StorageManager" as StorageManager
+participant ":File" as File
+
+== Load Data Functionality ==
+User -> Main : starts application
+activate Main
+
+Main -> Ui : instantiate Ui
+activate Ui
+Ui --> Main : return ui
+deactivate Ui
+
+' Load ExpenseManager on startup
+Main -> StorageManager : loadExpenseManager(ui)
+activate StorageManager
+
+
+alt directory does not exist
+    StorageManager -> File : check if data directory exists
+    activate File
+    File --> StorageManager : false
+    deactivate File
+    StorageManager -> File : mkdir()
+    activate File
+    File --> StorageManager : directory created
+    deactivate File
+else directory exists
+    StorageManager -> File : check if data directory exists
+    activate File
+    File --> StorageManager : true
+    deactivate File
+end
+deactivate File
+
+alt file does not exist
+    StorageManager -> File : check if appdata.ser exists
+    activate File
+    File --> StorageManager : false
+    deactivate File
+    StorageManager -> File : createNewFile()
+    activate File
+    File --> StorageManager : file created
+    deactivate File
+    create participant ":ExpenseManager" as ExpenseManager
+    StorageManager -> ExpenseManager : new ExpenseManager()
+    activate ExpenseManager
+    ExpenseManager --> StorageManager : empty instance
+    deactivate ExpenseManager
+else file exists
+    StorageManager -> File : check if appdata.ser exists
+    activate File
+    File --> StorageManager : true
+    deactivate File
+    StorageManager -> File : read from ObjectInputStream
+    activate File
+    File --> StorageManager : serialized data
+    deactivate File
+    StorageManager -> ExpenseManager : deserialize object
+    activate ExpenseManager
+    ExpenseManager --> StorageManager : loaded instance
+    deactivate ExpenseManager
+end
+
+StorageManager --> Main : return ExpenseManager
+deactivate StorageManager
+
+== Save Data Functionality ==
+' Show welcome message
+Main -> Ui : showWelcome()
+activate Ui
+Ui --> User : display welcome
+deactivate Ui
+
+' User input loop
+User -> Main : input command
+Main -> Main : executeCommand(input)
+activate Main
+Main -> ExpenseManager : execute command logic
+activate ExpenseManager
+ExpenseManager --> Main : command executed
+deactivate ExpenseManager
+deactivate Main
+
+' Save ExpenseManager after command execution
+Main -> StorageManager : saveExpenseManager(expenseManager, ui)
+activate StorageManager
+
+alt directory does not exist
+    StorageManager -> File : check if data directory exists
+    activate File
+    File --> StorageManager : false
+    deactivate File
+    StorageManager -> File : mkdir()
+    activate File
+    File --> StorageManager : directory created
+    deactivate File
+else directory exists
+    StorageManager -> File : check if data directory exists
+    activate File
+    File --> StorageManager : true
+    deactivate File
+end
+
+StorageManager -> File : write to ObjectOutputStream
+activate File
+File -> ExpenseManager : serialize object
+activate ExpenseManager
+ExpenseManager --> File : serialized data
+deactivate ExpenseManager
+File --> StorageManager : write complete
+deactivate File
+
+StorageManager --> Main : save complete
+deactivate StorageManager
+
+
+
+@enduml

@@ -16,6 +16,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    jvmArgs "-ea"
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,11 +30,12 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.orcashbuddy.Main")
+    applicationDefaultJvmArgs = ["-ea"]
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("orcashbuddy")
     archiveClassifier.set("")
 }
 
@@ -43,4 +45,5 @@ checkstyle {
 
 run{
     standardInput = System.in
+    enableAssertions = true
 }

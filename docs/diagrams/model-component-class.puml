@@ -1,0 +1,63 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+package "Model Component" {
+    class ExpenseManager {
+        - expenses : List<Expense>
+        - budget : double
+        - totalExpenses : double
+        - remainingBalance : double
+        --
+    }
+
+    class Expense {
+        - amount : double
+        - description : String
+        - category : String
+        - isMarked : boolean
+        --
+        + getAmount() : double
+        + getDescription() : String
+        + getCategory() : String
+        + isMarked() : boolean
+
+        + mark() : void
+        + unmark() : void
+
+        + formatForDisplay() : String
+    }
+
+    enum BudgetStatus <<enumeration>> {
+        EXCEEDED
+        EQUAL
+        NEAR
+        OK
+    }
+}
+
+' Relationships
+ExpenseManager "1" *-- "0..*" Expense : contains
+ExpenseManager ..> BudgetStatus : returns
+
+note right of ExpenseManager
+  Central data model managing all expenses
+  and budget tracking.
+
+  Key Invariants:
+  • totalExpenses = sum of marked expenses
+  • remainingBalance = budget - totalExpenses
+  • All indexes are 1-based
+end note
+
+note right of Expense
+  Immutable expense entry with amount,
+  description, category, and paid status.
+  Only marked expenses count toward total.
+end note
+
+note bottom of BudgetStatus
+  Budget status levels:
+  OK → NEAR → EQUAL → EXCEEDED
+end note
+
+@enduml
