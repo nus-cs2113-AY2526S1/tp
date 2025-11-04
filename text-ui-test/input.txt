@@ -1,1 +1,3 @@
-James Gosling
+insert i/CS2113 n/OOP d/Monday f/10:00 t/12:00 s/Tutorial
+delete index/1
+bye
