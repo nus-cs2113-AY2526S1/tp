@@ -1,0 +1,68 @@
+@startuml
+title GroupTreatmentsByTypeCommand — Sequence Diagram (concise, no notes)
+actor User
+participant ":CuddleCare" as CuddleCare
+participant ":Parser" as Parser
+participant ":CommandWithArguments" as CWA
+participant ":GroupTreatmentsByTypeCommand" as GTC
+participant ":PetList" as PetList
+participant "<<class>>\nUi" as Ui
+
+User -> CuddleCare : group-treatments-by-type [args]
+activate CuddleCare
+CuddleCare -> Parser : parse(input)
+activate Parser
+Parser --> CuddleCare : CWA(GTC,args)
+deactivate Parser
+
+CuddleCare -> CWA : exec()
+activate CWA
+CWA -> GTC : exec(args)
+activate GTC
+
+alt filter provided (n/PET_NAME)
+  GTC -> PetList : getPetByName(name)
+  activate PetList
+  PetList --> GTC : Pet / null
+  deactivate PetList
+  alt pet not found
+    GTC -> Ui : print("No such pet")
+    activate Ui
+    Ui --> GTC : displays message
+    deactivate Ui
+  else pet found
+    GTC -> GTC : process rows (flatten + group by type)
+    activate GTC
+    GTC --> GTC : done
+    deactivate GTC
+  end
+else no filter
+  GTC -> PetList : toList()
+  activate PetList
+  PetList --> GTC : List<Pet>
+  deactivate PetList
+  GTC -> GTC : process rows (flatten + group by type)
+  activate GTC
+  GTC --> GTC : done
+  deactivate GTC
+end
+
+alt no treatments
+  GTC -> Ui : print("No treatments logged")
+  activate Ui
+  Ui --> GTC : displays message
+  deactivate Ui
+else grouped results
+  GTC -> Ui : print("Grouped results by type")
+  activate Ui
+  Ui --> GTC : displays message
+  deactivate Ui
+end
+
+GTC --> CWA : return
+deactivate GTC
+CWA --> CuddleCare : return
+deactivate CWA
+CuddleCare --> User : return
+deactivate CuddleCare
+@enduml

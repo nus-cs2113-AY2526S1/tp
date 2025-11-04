@@ -1,0 +1,57 @@
+@startuml
+title SummaryCommand Sequence Diagram
+
+actor User
+participant ":CuddleCare" as CuddleCare
+participant ":Parser" as Parser
+participant ":SummaryCommand" as Command
+participant ":DateUtils" as DateUtils
+participant "<<class>>\nUi" as Ui
+
+
+User -> CuddleCare: summary from/2025-10-10 to/2025-12-12
+activate CuddleCare
+
+CuddleCare -> Parser: parse(...)
+activate Parser
+Parser --> CuddleCare: SummaryCommand instance
+deactivate Parser
+
+CuddleCare -> Command: exec("from/2025-10-10 to/2025-12-12")
+activate Command
+
+
+Command -> DateUtils: parseDateRange(args)
+activate DateUtils
+DateUtils --> Command: Map<from,to>
+deactivate DateUtils
+
+
+Command -> DateUtils: isDateValid(fromDate, toDate, syntax)
+activate DateUtils
+return boolean
+
+opt Invalid date range
+    Command --> CuddleCare: Error Message
+
+end
+
+Command -> Command: filterTreatments(fromDate, toDate)
+activate Command
+Command --> Command: ArrayList<String>
+deactivate Command
+
+
+alt No treatments found
+    Command --> CuddleCare: "No treatments found from/2025-10-10 to/2025-12-12."
+else Treatments found
+    Command -> Ui: printHeader("Treatment Summary from: ... to: ...")
+    activate Ui
+    return "Treatment Summary from: ... to: ..."
+    Command -> Ui: printList(filteredList)
+    activate Ui
+    return displays completed treatments summary
+end
+return
+return
+@enduml

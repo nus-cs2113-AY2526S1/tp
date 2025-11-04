@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+title CuddleCare Architecture
+
+actor User
+
+rectangle CuddleCare_System {
+    component "CuddleCare\n(Main)" as CuddleCare
+    component Ui
+    component Parser
+    component Command
+    component Model
+    component Storage
+}
+
+storage "cuddlecare_save.txt"
+
+User -down-> CuddleCare : Input actions
+Ui -up-> User : Display output
+
+CuddleCare -right-> Parser : Parse input
+Parser -up-> CuddleCare : Returns Command
+
+CuddleCare -down-> Command : Execute
+CuddleCare -down-> Model : Manages data
+CuddleCare -right-> Storage : Read/Write
+
+Command -down-> Ui : Print output
+Command -down-> Model : Update data
+
+Storage -down-> "cuddlecare_save.txt" : Write
+"cuddlecare_save.txt" -up-> Storage : Read
+
+@enduml

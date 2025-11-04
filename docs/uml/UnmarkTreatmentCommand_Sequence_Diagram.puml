@@ -1,0 +1,50 @@
+@startuml
+title UnmarkTreatmentCommand Sequence Diagram
+actor User
+participant ":CuddleCare" as CuddleCare
+participant ":Parser" as Parser
+participant ":CommandWithArguments" as CWA
+participant ":UnmarkTreatmentCommand" as UTC
+participant ":PetList" as PetList
+participant ":Pet" as Pet
+participant "<<class>>\nUi" as Ui
+
+User -> CuddleCare : unmark n/Milo i/2
+activate CuddleCare
+CuddleCare -> Parser : parse(...)
+activate Parser
+Parser --> CuddleCare : CWA(UTC,"n/Milo i/2")
+deactivate Parser
+
+CuddleCare -> CWA : exec()
+activate CWA
+CWA -> UTC : exec(...)
+activate UTC
+UTC -> PetList : getPetByName("Milo")
+activate PetList
+PetList --> UTC : Pet/null
+deactivate PetList
+
+alt not found
+  UTC -> Ui : print("No such pet")
+  activate Ui
+  Ui --> UTC : displays message
+  deactivate Ui
+else found
+  UTC -> Pet : getTreatments()[index-1].setCompleted(false)
+  activate Pet
+  Pet --> UTC : ok
+  deactivate Pet
+  UTC -> Ui : print("Unmarked.")
+  activate Ui
+  Ui --> UTC : displays message
+  deactivate Ui
+end
+
+UTC --> CWA : return
+deactivate UTC
+CWA --> CuddleCare : return
+deactivate CWA
+CuddleCare --> User : return
+deactivate CuddleCare
+@enduml
