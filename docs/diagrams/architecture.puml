@@ -1,0 +1,23 @@
+@startuml
+' Minimal Architecture Diagram: Command and interactions
+skinparam rectangle {
+  BackgroundColor Command #3357c2
+  BackgroundColor Parser #44b65d
+  BackgroundColor Ui #44b65d
+  BackgroundColor Coach #c03632
+  BackgroundColor StorageManager #c8a117
+}
+
+rectangle "Command" as Command
+rectangle "Parser" as Parser
+rectangle "Ui" as Ui
+rectangle "Coach" as Coach
+rectangle "StorageManager" as StorageManager
+
+Parser ..> Command : creates
+Ui ..> Command : executes
+Command --> Coach : uses
+Coach --> StorageManager : save/load
+Ui ..> Parser
+
+@enduml
