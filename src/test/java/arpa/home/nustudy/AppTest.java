@@ -1,10 +1,10 @@
-package seedu.duke;
+package arpa.home.nustudy;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-class DukeTest {
+class AppTest {
     @Test
     public void sampleTest() {
         assertTrue(true);
