@@ -1,0 +1,28 @@
+@startuml
+' ===== Initial State (before addWeight) =====
+title Initial State (before add weight)
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam rectangle {
+  RoundCorner 12
+  FontSize 14
+}
+skinparam note {
+  BackgroundColor #E3F2FD
+  BorderColor #90CAF9
+  RoundCorner 12
+}
+
+class EntryList {
+
+}
+
+' show "current state" pointer
+note as CS #E3F2FD
+Current State (before `weight`)
+Nothing is contained inside EntryList
+end note
+CS -up-> EntryList
+
+@enduml

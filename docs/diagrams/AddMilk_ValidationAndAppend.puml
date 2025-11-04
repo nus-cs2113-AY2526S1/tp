@@ -1,0 +1,25 @@
+@startuml ValidationAppendMilk
+title Validation & Append
+
+skinparam component {
+  BorderColor black
+  BackgroundColor white
+  FontSize 12
+}
+
+' Define the object instances
+object "EntryList (before)" as EL_B
+object "EntryList (after)" as EL_A {
+}
+object "Meal" as ME {
+  [MILK] 30ml (dd/MM/yy HH:mm)
+}
+
+' 1. Show the action (Append)
+EL_B -right-> EL_A : append new MilkEntry
+
+' 2. Show the containment/link relationship
+'    The EntryList (after) contains the new MilkEntry
+EL_A o-- ME : contains
+
+@enduml
