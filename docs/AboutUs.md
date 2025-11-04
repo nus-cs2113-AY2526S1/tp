@@ -1,9 +1,8 @@
-# About us
 
-Display | Name | Github Profile | Portfolio 
---------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+| Display                                             |     Name      |             Github Profile              |           Portfolio            |
+| --------------------------------------------------- | :-----------: | :-------------------------------------: | :----------------------------: |
+| ![](images/yxiang-828.png)                                |   Yao Xiang   | [Github](https://github.com/yxiang-828) | [Portfolio](team/yxiang-828.md)  |
+| ![](images/zhenzhao.jpg)                            | Yang Zhenzhao |  [Github](https://github.com/zhenzha0)  | [Portfolio](team/zhenzha0.md)  |
+| ![](images/zeeeing.jpg) | Chew Zing Jen |  [Github](https://github.com/zeeeing)   |  [Portfolio](team/zeeeing.md)  |
+| ![](images/sean.jpg)                                |   Sean Lee    |  [Github](https://github.com/sean6369)  |  [Portfolio](team/sean6369.md)  |
+| ![](https://via.placeholder.com/100.png?text=Photo) |  Xylon Chan   |   [Github](https://github.com/xylonc)   | [Portfolio](team/xylonc.md) |

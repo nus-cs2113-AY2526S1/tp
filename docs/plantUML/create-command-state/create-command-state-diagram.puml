@@ -1,0 +1,9 @@
+@startuml Create Command State Diagram
+
+[*] --> NameInput
+NameInput --> [*] : Cancelled/Empty
+NameInput --> Validation : Name provided
+
+Validation --> [*] : Name exists (return null)
+Validation --> [*] : Valid name (return args)
+@enduml

@@ -1,0 +1,10 @@
+@startuml Status Command State Diagram
+
+[*] --> DisplayChoice
+DisplayChoice --> [*] : Cancelled
+DisplayChoice --> ProjectStatus : Choose "1. Project status"
+DisplayChoice --> TaskStatus : Choose "2. Task status"
+
+ProjectStatus --> [*] : Display stats (return args)
+TaskStatus --> [*] : Display completion (return args)
+@enduml

@@ -5,6 +5,19 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
+sourceSets {
+    main {
+        java {
+            exclude '**/unused/**'
+        }
+    }
+    test {
+        java {
+            exclude '**/unused/**'
+        }
+    }
+}
+
 repositories {
     mavenCentral()
 }
@@ -29,11 +42,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.flowcli.FlowCLI")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("flowcli")
     archiveClassifier.set("")
 }
 
@@ -41,6 +54,7 @@ checkstyle {
     toolVersion = '10.2'
 }
 
-run{
+run {
     standardInput = System.in
+    enableAssertions = true
 }
