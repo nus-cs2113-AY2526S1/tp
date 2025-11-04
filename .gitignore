@@ -13,5 +13,17 @@ src/main/resources/docs/
 *.iml
 bin/
 
+# Logs
+**/logs/
+*.log
+
 /text-ui-test/ACTUAL.TXT
 text-ui-test/EXPECTED-UNIX.TXT
+
+.vscode/
+quotation.pdf
+invoice.pdf
+
+# Data
+data/*.json
+./data

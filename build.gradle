@@ -12,10 +12,15 @@ repositories {
 dependencies {
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: '5.10.0'
     testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.10.0'
+    implementation 'com.lowagie:itext:2.1.7'
+    implementation 'com.google.code.gson:gson:2.10.1'
 }
 
 test {
     useJUnitPlatform()
+
+    // Enable assertions for tests
+    jvmArgs '-enableassertions', '-ea'
 
     testLogging {
         events "passed", "skipped", "failed"
@@ -29,11 +34,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.quotely.Quotely")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("quotely")
     archiveClassifier.set("")
 }
 
@@ -42,5 +47,7 @@ checkstyle {
 }
 
 run{
+    // Enable assertions for development
+    jvmArgs '-enableassertions', '-ea'
     standardInput = System.in
 }

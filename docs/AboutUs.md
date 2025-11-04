@@ -2,8 +2,8 @@
 
 Display | Name | Github Profile | Portfolio 
 --------|:----:|:--------------:|:---------:
-![](https://via.placeholder.com/100.png?text=Photo) | John Doe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Joe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Ron John | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | John Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
-![](https://via.placeholder.com/100.png?text=Photo) | Don Roe | [Github](https://github.com/) | [Portfolio](docs/team/johndoe.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Jiang Yi Xuan | [Github](https://github.com/jyx0615/) | [Portfolio](./team/jyx0615.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Tan Jun Yi |   [Github](https://github.com/Tanjy55)   | [Portfolio](./team/tanjy55.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Liu Jiaquan | [Github](https://github.com/LJQ2001) | [Portfolio](./team/ljq2001.md)
+![](https://via.placeholder.com/100.png?text=Photo) | Irwan Ahmed | [Github](https://github.com/irw9n) | [Portfolio](./team/irw9n.md)
+

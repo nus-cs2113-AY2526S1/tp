@@ -1,0 +1,30 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+
+title Quotely Architecture Overview
+
+actor User as user
+
+rectangle "User Interface (Ui)" as Ui
+rectangle "Parser" as Parser
+rectangle "Command" as Command
+rectangle "Data" as Data
+rectangle "File Storage" as FileStorage
+rectangle "PDF Export" as PDFExport
+
+file "Data File" as DataFile
+file "PDF File" as PDFFile
+
+user --> Ui : Input actions
+Ui --> Parser : Sends input text
+Parser --> Command : Creates Command object
+Command --> Data : Reads/Writes data
+Command --> FileStorage : Saves/loads data
+FileStorage <--> DataFile : Read/Write
+Command --> PDFExport : Generates PDF
+PDFExport --> PDFFile : Save exported PDF
+Command --> Ui : Sends output/response
+Ui --> user : Displays output
+
+@enduml
