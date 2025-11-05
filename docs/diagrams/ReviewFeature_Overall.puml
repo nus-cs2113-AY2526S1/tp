@@ -1,0 +1,51 @@
+@startuml ReviewFeature_Overall
+
+title Overall Review Flow
+
+skinparam sequenceReferenceBackgroundColor #f7807c
+
+participant ":QuizMos"
+participant ":Parser"
+participant ":ReviewCommand"
+participant ":IReviewMode" as IReviewMode
+
+":QuizMos" -> ":Parser": parseCommand(command)
+activate ":Parser"
+
+":Parser" -> ":ReviewCommand": <<create>> ReviewCommand(command)
+activate ":ReviewCommand"
+
+":ReviewCommand" --> ":Parser": return ReviewCommand
+deactivate ":ReviewCommand"
+
+":Parser" --> ":QuizMos": return ReviewCommand
+deactivate ":Parser"
+
+":QuizMos" -> ":ReviewCommand": execute(flashcards, storage)
+activate ":ReviewCommand"
+
+
+":ReviewCommand" -> ":ReviewCommand": setReviewMode()
+loop until (listSize reached OR input == "quit")
+
+    ":ReviewCommand" -> IReviewMode: displayQuestion(flashcard, index)
+    activate IReviewMode
+    IReviewMode --> ":ReviewCommand"
+
+
+    ":ReviewCommand" -> IReviewMode: getPrompt()
+    IReviewMode --> ":ReviewCommand": input
+
+    ":ReviewCommand" -> IReviewMode: checkAnswer(input, flashcard)
+    IReviewMode --> ":ReviewCommand": result
+    deactivate IReviewMode
+    destroy IReviewMode
+end
+
+":ReviewCommand" -> ":ReviewCommand": quitReview()
+
+":ReviewCommand" --> ":QuizMos"
+deactivate ":ReviewCommand"
+destroy ":ReviewCommand"
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml ModelComponent_ClassDiagram
+
+title Model Component Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #E6F3FF
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "model" {
+    class Flashcard {
+        - question : String
+        - answer : String
+        - isStarred : boolean
+        - starMarker : String
+        --
+        + checkIsStarred() : boolean
+        + toggleStar() : void
+        + toSaveFormat() : String
+        + toString() : String
+    }
+
+    class FlashcardList {
+        - flashcards : ArrayList<Flashcard>
+        --
+        + FlashcardList()
+        + FlashcardList(flashcards : ArrayList<Flashcard>)
+        + addFlashcard(flashcard : Flashcard) : void
+        + removeFlashcard(index : int) : void
+        + getFlashcard(index : int) : Flashcard
+        + getSize() : int
+        + getStarredFlashcards() : ArrayList<Flashcard>
+        + toString() : String
+    }
+
+/' Composition relationship '/
+FlashcardList "1" *-- "*" Flashcard : contains >
+
+@enduml
