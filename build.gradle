@@ -29,11 +29,11 @@ test {
 }
 
 application {
-    mainClass.set("seedu.duke.Duke")
+    mainClass.set("seedu.zettel.Zettel")
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
+    archiveBaseName.set("zettel")
     archiveClassifier.set("")
 }
 
@@ -42,5 +42,7 @@ checkstyle {
 }
 
 run{
+    jvmArgs '-ea'
     standardInput = System.in
+    enableAssertions = true
 }
